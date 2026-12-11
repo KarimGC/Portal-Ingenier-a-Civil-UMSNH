@@ -1,0 +1,15 @@
+Options -Indexes
+ServerSignature Off
+
+<FilesMatch "^\.(env|git|htaccess)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^config/ - [F,L]
+    RewriteRule ^includes/ - [F,L]
+    RewriteRule ^services/ - [F,L]
+    RewriteRule ^repositories/ - [F,L]
+    RewriteRule ^storage/ - [F,L]
+</IfModule>
